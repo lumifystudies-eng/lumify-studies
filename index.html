@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<title>Nidoo NEET</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#07090F;--bg-s:#0C1118;--bg-c:#111722;--bg-r:#17202F;--bg-h:#1C2840;
+  --cyan:#22D3EE;--cyd:rgba(34,211,238,.13);--cyg:rgba(34,211,238,.30);
+  --amber:#F59E0B;--amd:rgba(245,158,11,.13);
+  --violet:#8B5CF6;--vid:rgba(139,92,246,.13);
+  --green:#10B981;--gnd:rgba(16,185,129,.13);
+  --red:#F43F5E;--rdd:rgba(244,63,94,.13);
+  --t1:#F1F5F9;--t2:#94A3B8;--t3:#475569;
+  --bo:rgba(255,255,255,.07);--bo2:rgba(255,255,255,.11);
+  --f:'Outfit',system-ui,-apple-system,sans-serif;
+  --fs:'DM Serif Display',Georgia,serif;
+  --nav:72px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;height:100%}
+body{
+  font-family:var(--f);background:var(--bg);color:var(--t1);
+  min-height:100vh;overscroll-behavior:none;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+/* ─── App Shell ─── */
+.app{
+  max-width:480px;margin:0 auto;min-height:100vh;
+  position:relative;z-index:1;display:flex;flex-direction:column;
+}
+/* ─── Status Bar ─── */
+.statusbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 20px 8px;background:var(--bg);
+  font-size:12px;font-weight:600;color:var(--t2);
+  position:sticky;top:0;z-index:90;border-bottom:1px solid var(--bo);
+  flex-shrink:0;
+}
+.sb-right{display:flex;gap:8px;align-items:center}
+.signal{display:flex;gap:2px;align-items:flex-end}
+.signal span{width:3px;border-radius:1px;background:var(--t2)}
+.signal span:nth-child(1){height:5px}
+.signal span:nth-child(2){height:8px}
+.signal span:nth-child(3){height:11px}
+.battery{width:22px;height:11px;border-radius:2px;border:1.5px solid var(--t2);position:relative}
+.battery::after{content:'';position:absolute;right:-4px;top:50%;transform:translateY(-50%);width:3px;height:5px;background:var(--t2);border-radius:0 1px 1px 0}
+.battery-fill{position:absolute;left:1px;top:1px;bottom:1px;width:70%;background:var(--green);border-radius:1px}
+/* ─── Screens ─── */
+.screen{
+  display:none;flex:1;overflow-y:auto;
+  padding-bottom:calc(var(--nav) + 16px);
+  scrollbar-width:none;min-height:0;
+}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{display:block;animation:screenSlideIn .3s cubic-bezier(.16,1,.3,1) both}
+@keyframes screenSlideIn{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.screen.active .anim-1{animation:itemFadeIn .32s .04s both}
+.screen.active .anim-2{animation:itemFadeIn .32s .08s both}
+.screen.active .anim-3{animation:itemFadeIn .32s .12s both}
+.screen.active .anim-4{animation:itemFadeIn .32s .16s both}
+.screen.active .anim-5{animation:itemFadeIn .32s .20s both}
+@keyframes itemFadeIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+/* ─── Screen Header ─── */
+.screen-header{padding:22px 20px 18px;position:relative}
+.screen-header::after{
+  content:'';position:absolute;bottom:0;left:20px;right:20px;
+  height:1px;background:var(--bo);
+}
+.screen-tag{
+  font-size:10px;font-weight:700;letter-spacing:1.8px;
+  text-transform:uppercase;display:block;margin-bottom:5px;
+}
+.tag-cyan{color:var(--cyan)}
+.tag-amber{color:var(--amber)}
+.tag-violet{color:var(--violet)}
+.tag-red{color:var(--red)}
+.tag-green{color:var(--green)}
+.screen-title{font-family:var(--fs);font-size:29px;color:var(--t1);line-height:1.15}
+.screen-subtitle{font-size:13px;color:var(--t3);margin-top:4px}
+/* ─── Utilities ─── */
+.hidden{display:none!important}
+.card{background:var(--bg-c);border:1px solid var(--bo);border-radius:18px;padding:18px}
+.section-label{
+  font-size:10px;font-weight:700;letter-spacing:1.8px;
+  color:var(--t3);text-transform:uppercase;margin-bottom:12px;
+}
+/* ─── Buttons ─── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--f);font-weight:700;font-size:14px;border:none;
+  cursor:pointer;border-radius:14px;
+  transition:transform .15s ease,box-shadow .2s ease;
+  letter-spacing:.2px;text-align:center;
+}
+.btn:active{transform:scale(.97)}
+.btn-cyan{
+  background:var(--cyan);color:#07090F;width:100%;padding:15px;
+  box-shadow:0 4px 20px var(--cyg);
+  animation:btnGlow 2.8s ease-in-out infinite;
+}
+@keyframes btnGlow{
+  0%,100%{box-shadow:0 4px 20px var(--cyg)}
+  50%{box-shadow:0 6px 30px rgba(34,211,238,.5)}
+}
+.btn-amber{
+  background:var(--amber);color:#07090F;width:100%;padding:15px;
+  box-shadow:0 4px 20px var(--amd);
+}
+.btn-ghost{
+  background:var(--bg-r);color:var(--t1);
+  border:1px solid var(--bo2);padding:13px;width:100%;
+}
+.btn-ghost:hover{background:var(--bg-h)}
+/* ─── Badges ─── */
+.badge{
+  display:inline-block;padding:3px 10px;border-radius:99px;
+  font-size:10.5px;font-weight:700;letter-spacing:.3px;
+}
+.badge-cyan{background:var(--cyd);color:var(--cyan)}
+.badge-amber{background:var(--amd);color:var(--amber)}
+.badge-violet{background:var(--vid);color:var(--violet)}
+.badge-green{background:var(--gnd);color:var(--green)}
+.badge-red{background:var(--rdd);color:var(--red)}
+.badge-muted{background:var(--bg-r);color:var(--t3)}
+/* ─── Empty State ─── */
+.empty-state{
+  display:flex;flex-direction:column;align-items:center;
+  padding:52px 24px;gap:14px;text-align:center;
+}
+.empty-icon{
+  width:72px;height:72px;border-radius:24px;
+  display:flex;align-items:center;justify-content:center;font-size:28px;
+}
+.empty-title{font-size:16px;font-weight:700;color:var(--t1)}
+.empty-sub{font-size:13px;color:var(--t3);line-height:1.65;max-width:240px}
+/* ═══════════ ASK & CHAT ═══════════ */
+.ai-bar{
+  display:flex;align-items:center;gap:12px;background:var(--bg-c);
+  border:1px solid var(--bo);border-top:2px solid var(--cyan);
+  border-radius:16px;padding:14px 16px;
+}
+.ai-orb{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  background:radial-gradient(circle at 35% 35%,#22D3EE,#0E7490);
+  box-shadow:0 0 18px rgba(34,211,238,.4);
+  animation:orbFloat 3s ease-in-out infinite;position:relative;
+}
+.ai-orb::after{
+  content:'';position:absolute;right:3px;top:3px;
+  width:9px;height:9px;border-radius:50%;
+  background:rgba(255,255,255,.45);
+}
+@keyframes orbFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-3px)}
+}
+.ai-name{font-size:14px;font-weight:700;color:var(--t1)}
+.ai-status{
+  display:flex;align-items:center;gap:5px;
+  font-size:11px;color:var(--green);font-weight:500;margin-top:2px;
+}
+.status-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--green);
+  animation:statusBlink 2s ease-in-out infinite;
+}
+@keyframes statusBlink{0%,100%{opacity:1}50%{opacity:.3}}
+.chatbox{
+  background:var(--bg-c);border:1px solid var(--bo);border-radius:16px;
+  min-height:240px;max-height:44vh;overflow-y:auto;
+  padding:14px;display:flex;flex-direction:column;
+  gap:10px;scroll-behavior:smooth;scrollbar-width:none;
+}
+.chatbox::-webkit-scrollbar{display:none}
+.chat-empty-state{
+  display:flex;flex-direction:column;align-items:center;
+  padding:40px 20px;gap:12px;text-align:center;
+}
+.bubble{
+  display:flex;flex-direction:column;max-width:84%;
+  animation:itemFadeIn .2s ease both;
+}
+.bubble.user{align-self:flex-end;align-items:flex-end}
+.bubble.bot{align-self:flex-start;align-items:flex-start}
+.bubble-text{padding:10px 14px;border-radius:14px;font-size:13.5px;line-height:1.55}
+.bubble.user .bubble-text{
+  background:linear-gradient(135deg,var(--cyan),#0E7490);
+  color:#fff;border-bottom-right-radius:4px;
+}
+.bubble.bot .bubble-text{
+  background:var(--bg-r);color:var(--t1);
+  border:1px solid var(--bo);border-bottom-left-radius:4px;
+}
+.bubble-time{font-size:10px;color:var(--t3);margin-top:3px;padding:0 3px}
+.typing-indicator{
+  display:flex;gap:5px;padding:10px 14px;
+  background:var(--bg-r);border:1px solid var(--bo);
+  border-radius:14px 14px 14px 4px;width:fit-content;
+}
+.typing-indicator span{
+  width:7px;height:7px;border-radius:50%;background:var(--t3);
+}
+.dot-1{animation:typingBounce 1.2s 0s infinite}
+.dot-2{animation:typingBounce 1.2s .2s infinite}
+.dot-3{animation:typingBounce 1.2s .4s infinite}
+@keyframes typingBounce{
+  0%,80%,100%{transform:translateY(0)}
+  40%{transform:translateY(-6px)}
+}
+.chat-input-area{
+  padding:12px 20px 8px;background:var(--bg-s);
+  border-top:1px solid var(--bo);
+  display:flex;gap:10px;align-items:center;
+  flex-shrink:0;
+}
+.chat-input{
+  flex:1;background:var(--bg-c);border:1px solid var(--bo2);
+  border-radius:14px;padding:13px 16px;
+  font-family:var(--f);font-size:14px;color:var(--t1);
+  outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.chat-input::placeholder{color:var(--t3)}
+.chat-input:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px rgba(34,211,238,.10);
+}
+.send-button{
+  width:46px;height:46px;border-radius:14px;flex-shrink:0;
+  background:var(--cyan);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(34,211,238,.35);
+  transition:transform .15s;
+}
+.send-button:active{transform:scale(.93)}
+.topic-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 14px}
+.topic-chip{
+  padding:7px 14px;border-radius:99px;border:1px solid var(--bo2);
+  background:var(--bg-c);font-family:var(--f);
+  font-size:12px;font-weight:500;color:var(--t2);
+  cursor:pointer;transition:all .15s;
+}
+.topic-chip:hover{
+  border-color:var(--cyan);background:var(--cyd);color:var(--cyan);
+}
+/* ═══════════ BATTLE HOME ═══════════ */
+.battle-hero{
+  margin:14px 20px 0;border-radius:24px;padding:26px 22px;
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1a0533 0%,#0f1a3a 50%,#071528 100%);
+  border:1px solid rgba(139,92,246,.2);
+  box-shadow:0 8px 32px rgba(124,58,237,.3);
+}
+.battle-hero::before{
+  content:'';position:absolute;right:-40px;top:-40px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,246,.18),transparent 70%);
+}
+.battle-hero::after{
+  content:'';position:absolute;left:-20px;bottom:-30px;
+  width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,.08),transparent 70%);
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);
+  border-radius:99px;padding:4px 12px;
+  font-size:11px;font-weight:700;color:var(--amber);margin-bottom:14px;
+  position:relative;z-index:1;
+}
+.hero-title{
+  font-family:var(--fs);font-size:26px;color:#fff;
+  line-height:1.2;margin-bottom:5px;position:relative;z-index:1;
+}
+.hero-subtitle{
+  font-size:13px;color:rgba(255,255,255,.5);
+  margin-bottom:20px;position:relative;z-index:1;
+}
+.battle-stats-row{display:flex;gap:10px;margin:14px 20px}
+.battle-stat{
+  flex:1;background:var(--bg-c);border:1px solid var(--bo);
+  border-radius:16px;padding:14px;text-align:center;
+}
+.bstat-value{font-family:var(--fs);font-size:28px;color:var(--t1);line-height:1}
+.bstat-label{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--t3);margin-top:5px;text-transform:uppercase}
+.round-card{margin:0 20px 20px}
+.round-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 0;border-bottom:1px solid var(--bo);
+  font-size:14px;font-weight:500;color:var(--t2);
+}
+.round-row:last-of-type{border-bottom:none}
+.round-note{font-size:11px;color:var(--t3);margin-top:10px}
+/* ═══════════ COUNTDOWN OVERLAY ═══════════ */
+.countdown-overlay{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(7,9,15,.97);backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+}
+.countdown-label{
+  font-size:13px;font-weight:600;color:var(--t3);
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;
+}
+.countdown-number{
+  font-family:var(--fs);font-size:130px;
+  color:var(--cyan);line-height:1;
+  text-shadow:0 0 60px rgba(34,211,238,.5);
+}
+.countdown-number.go-text{
+  color:#fff;font-size:72px;
+  text-shadow:0 0 60px rgba(255,255,255,.3);
+}
+.countdown-pop{animation:countdownPop .75s cubic-bezier(.16,1,.3,1) both}
+@keyframes countdownPop{
+  0%{opacity:0;transform:scale(1.6)}
+  30%{opacity:1;transform:scale(.9)}
+  70%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(.7)}
+}
+.countdown-sub{font-size:14px;color:var(--t3);margin-top:16px}
+/* ═══════════ ROUND INTRO ═══════════ */
+.round-intro-wrap{
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  min-height:72vh;text-align:center;padding:20px;
+  animation:screenSlideIn .3s ease both;
+}
+.ri-eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:2px;
+  color:var(--t3);text-transform:uppercase;margin-bottom:10px;
+}
+.ri-big-number{
+  font-family:var(--fs);font-size:100px;line-height:1;color:var(--cyan);
+  text-shadow:0 0 40px rgba(34,211,238,.4);margin-bottom:-8px;
+}
+.ri-of-five{font-family:var(--fs);font-size:22px;color:var(--t3);margin-bottom:22px}
+.ri-badges-row{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
+.ri-hint{font-size:13px;color:var(--t3);margin-top:8px}
+/* ═══════════ QUESTION HUD ═══════════ */
+.question-hud{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 20px 10px;background:var(--bg);
+  position:sticky;top:49px;z-index:10;
+  border-bottom:1px solid var(--bo);
+}
+.hud-pill{display:flex;flex-direction:column;align-items:center;gap:3px}
+.hud-value{
+  font-size:18px;font-weight:800;color:var(--t1);
+  line-height:1;font-variant-numeric:tabular-nums;
+}
+.hud-label{
+  font-size:9px;font-weight:700;letter-spacing:1px;
+  color:var(--t3);text-transform:uppercase;
+}
+/* Circular Timer */
+.timer-wrap{
+  position:relative;width:54px;height:54px;
+  display:flex;align-items:center;justify-content:center;
+}
+.timer-svg{position:absolute;inset:0;width:100%;height:100%}
+.timer-bg-circle{stroke:var(--bg-r)}
+.timer-ring{
+  stroke:var(--cyan);stroke-linecap:round;
+  transition:stroke-dashoffset .95s linear,stroke .4s;
+}
+.timer-ring.warning{stroke:var(--amber)}
+.timer-ring.danger{stroke:var(--red);animation:timerPulse .6s ease-in-out infinite}
+@keyframes timerPulse{0%,100%{opacity:1}50%{opacity:.4}}
+.timer-number{
+  position:relative;z-index:1;font-size:15px;font-weight:800;
+  color:var(--t1);transition:color .3s;font-variant-numeric:tabular-nums;
+}
+.timer-number.warning{color:var(--amber)}
+.timer-number.danger{color:var(--red)}
+/* Sub HUD */
+.sub-hud{
+  display:flex;justify-content:center;gap:20px;
+  padding:8px 20px;background:var(--bg-s);
+  border-bottom:1px solid var(--bo);
+}
+.sub-hud-item{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700}
+.sub-hud-item.correct-color{color:var(--green)}
+.sub-hud-item.wrong-color{color:var(--red)}
+.sub-hud-item.streak-color{color:var(--amber)}
+/* Progress Dots */
+.progress-dots{
+  display:flex;gap:8px;justify-content:center;padding:12px 20px 0;
+}
+.progress-dot{
+  height:6px;border-radius:99px;
+  transition:all .35s cubic-bezier(.16,1,.3,1);
+}
+.pd-empty{width:28px;background:var(--bg-r)}
+.pd-current{width:36px;background:var(--cyan);animation:dotPulse 1s ease-in-out infinite}
+.pd-correct{width:28px;background:var(--green)}
+.pd-wrong{width:28px;background:var(--red)}
+@keyframes dotPulse{0%,100%{opacity:1}50%{opacity:.45}}
+/* Question Card */
+.question-card{
+  margin:12px 16px;background:var(--bg-c);
+  border:1px solid var(--bo);border-radius:20px;padding:18px;
+  animation:screenSlideIn .25s ease both;
+}
+.question-tags{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.question-text{
+  font-size:15.5px;font-weight:600;color:var(--t1);
+  line-height:1.5;margin-bottom:18px;
+}
+/* Options */
+.options-container{display:flex;flex-direction:column;gap:10px}
+.option-btn{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 16px;background:var(--bg-r);
+  border:1.5px solid var(--bo2);border-radius:14px;
+  font-family:var(--f);font-size:14px;font-weight:500;
+  color:var(--t1);cursor:pointer;text-align:left;width:100%;
+  transition:border-color .15s,background .15s,transform .15s;
+}
+.option-btn:hover:not(:disabled){
+  border-color:var(--cyan);background:var(--cyd);
+}
+.option-btn:disabled{cursor:default}
+.option-letter{
+  width:28px;height:28px;border-radius:8px;flex-shrink:0;
+  background:var(--bg-c);display:flex;align-items:center;
+  justify-content:center;font-size:12px;font-weight:800;
+  color:var(--t2);transition:all .2s;
+}
+.option-text{flex:1;line-height:1.4}
+.option-btn.opt-correct{
+  border-color:var(--green);background:var(--gnd);color:var(--green);
+  animation:optCorrect .4s ease both;
+}
+.option-btn.opt-correct .option-letter{background:var(--green);color:#fff}
+.option-btn.opt-wrong{
+  border-color:var(--red);background:var(--rdd);color:var(--red);
+  animation:optWrong .4s ease both;
+}
+.option-btn.opt-wrong .option-letter{background:var(--red);color:#fff}
+@keyframes optCorrect{0%,100%{transform:scale(1)}40%{transform:scale(1.02)}}
+@keyframes optWrong{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-7px)}40%{transform:translateX(7px)}
+  60%{transform:translateX(-4px)}80%{transform:translateX(4px)}
+}
+/* Streak Badge */
+.streak-badge{
+  margin:10px 16px 4px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px;background:var(--amd);
+  border:1px solid rgba(245,158,11,.2);border-radius:12px;
+  font-size:13px;font-weight:700;color:var(--amber);
+  animation:streakGlow 1.5s ease-in-out infinite;
+}
+@keyframes streakGlow{
+  0%,100%{box-shadow:none}
+  50%{box-shadow:0 0 16px rgba(245,158,11,.3)}
+}
+/* ═══════════ FEEDBACK OVERLAY ═══════════ */
+.feedback-overlay{
+  position:fixed;inset:0;z-index:200;
+  display:flex;align-items:flex-end;
+}
+.feedback-backdrop{
+  position:absolute;inset:0;
+  background:rgba(7,9,15,.65);backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+  animation:fadein .2s ease both;
+}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.feedback-sheet{
+  position:relative;z-index:1;
+  width:100%;max-width:480px;margin:0 auto;
+  background:var(--bg-c);border:1px solid var(--bo);
+  border-radius:24px 24px 0 0;
+  padding:22px 20px 40px;
+  animation:sheetSlideUp .35s cubic-bezier(.16,1,.3,1) both;
+  border-top:2.5px solid transparent;
+}
+.feedback-sheet.sheet-correct{border-top-color:var(--green)}
+.feedback-sheet.sheet-wrong{border-top-color:var(--red)}
+@keyframes sheetSlideUp{
+  from{transform:translateY(100%);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+.sheet-handle{
+  width:40px;height:4px;background:var(--bo2);
+  border-radius:99px;margin:0 auto 18px;
+}
+.feedback-icon{
+  font-size:50px;text-align:center;margin-bottom:6px;
+  animation:iconPop .4s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes iconPop{
+  0%{transform:scale(0) rotate(-15deg)}
+  70%{transform:scale(1.12) rotate(3deg)}
+  100%{transform:scale(1) rotate(0deg)}
+}
+.feedback-title{font-family:var(--fs);font-size:24px;text-align:center;margin-bottom:14px}
+.feedback-title.title-correct{color:var(--green)}
+.feedback-title.title-wrong{color:var(--red)}
+.feedback-points{text-align:center;font-size:13px;font-weight:700;color:var(--amber);margin-bottom:14px}
+.correct-answer-box{
+  background:var(--gnd);border:1px solid rgba(16,185,129,.2);
+  border-radius:12px;padding:11px 14px;margin-bottom:12px;
+  display:flex;gap:8px;align-items:flex-start;
+}
+.correct-answer-label{
+  font-size:11px;font-weight:700;color:var(--green);
+  letter-spacing:.5px;flex-shrink:0;padding-top:1px;
+}
+.correct-answer-text{font-size:13px;font-weight:600;color:var(--t1);line-height:1.4}
+.explanation-box{
+  background:var(--bg-r);border:1px solid var(--bo);
+  border-radius:12px;padding:13px 14px;margin-bottom:18px;
+}
+.explanation-label{
+  font-size:10px;font-weight:700;letter-spacing:1.2px;
+  color:var(--t3);margin-bottom:6px;text-transform:uppercase;
+}
+.explanation-text{font-size:13px;color:var(--t2);line-height:1.65}
+/* ═══════════ RESULTS ═══════════ */
+.results-hero{
+  display:flex;flex-direction:column;align-items:center;
+  padding:36px 24px 28px;
+  background:linear-gradient(160deg,var(--bg-c),var(--bg-r));
+  border:1px solid var(--bo);border-radius:24px;
+  margin-bottom:14px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.results-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at top,rgba(34,211,238,.06),transparent 60%);
+}
+.result-emoji{font-size:64px;margin-bottom:10px;animation:iconPop .5s cubic-bezier(.16,1,.3,1) both}
+.result-rating-title{font-family:var(--fs);font-size:26px;margin-bottom:4px;position:relative}
+.result-score-big{
+  display:flex;align-items:baseline;gap:4px;
+  font-family:var(--fs);font-size:76px;color:var(--t1);
+  line-height:1;position:relative;
+}
+.result-score-big span{font-family:var(--f);font-size:22px;color:var(--t3);font-weight:400}
+.result-message{font-size:13px;color:var(--t3);max-width:260px;line-height:1.65;margin-top:10px;position:relative}
+.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.result-stat{
+  background:var(--bg-c);border:1px solid var(--bo);
+  border-radius:16px;padding:16px;text-align:center;
+}
+.rs-value{font-family:var(--fs);font-size:28px;color:var(--t1);line-height:1}
+.rs-label{font-size:11px;font-weight:600;color:var(--t3);margin-top:5px}
+/* ═══════════ HISTORY ═══════════ */
+.history-list{display:flex;flex-direction:column;gap:10px;padding:14px 20px}
+.history-card{
+  background:var(--bg-c);border:1px solid var(--bo);border-radius:16px;
+  padding:14px 16px;display:flex;gap:13px;align-items:flex-start;
+  animation:itemFadeIn .25s ease both;
+}
+.history-icon{
+  width:42px;height:42px;border-radius:13px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+}
+.icon-question{background:var(--cyd);border:1px solid rgba(34,211,238,.15)}
+.icon-battle{background:var(--amd);border:1px solid rgba(245,158,11,.15)}
+.history-body{flex:1;min-width:0}
+.history-title{font-size:14px;font-weight:600;color:var(--t1)}
+.history-sub{font-size:11px;color:var(--t2);margin-top:2px}
+.history-meta{font-size:11px;color:var(--t3);margin-top:3px}
+.history-right{flex-shrink:0;padding-top:2px}
+.filter-row{
+  display:flex;gap:8px;padding:14px 20px 0;
+  overflow-x:auto;scrollbar-width:none;
+}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-btn{
+  padding:7px 18px;border-radius:99px;
+  border:1px solid var(--bo2);background:var(--bg-c);
+  font-family:var(--f);font-size:12px;font-weight:600;
+  color:var(--t3);cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.filter-btn.active{
+  background:var(--cyd);border-color:rgba(34,211,238,.3);color:var(--cyan);
+}
+/* ═══════════ MISTAKES ═══════════ */
+.mistakes-list{display:flex;flex-direction:column;gap:10px;padding:14px 20px}
+.mistake-card{
+  background:var(--bg-c);border:1px solid var(--bo);
+  border-left:3px solid var(--red);border-radius:16px;padding:16px;
+  animation:itemFadeIn .25s ease both;
+}
+.mistake-head{display:flex;gap:8px;margin-bottom:10px;align-items:center}
+.mistake-question{font-size:14px;font-weight:600;color:var(--t1);margin-bottom:9px;line-height:1.45}
+.mistake-answers{display:flex;gap:12px;font-size:12px;flex-wrap:wrap;margin-bottom:10px}
+.mistake-yours{color:var(--red);font-weight:500}
+.mistake-correct{color:var(--green);font-weight:700}
+.mistake-explanation{
+  font-size:12px;color:var(--t3);line-height:1.6;
+  padding-top:9px;border-top:1px solid var(--bo);
+}
+.weak-topics-section{padding:0 20px 8px}
+.weak-bar{
+  background:var(--bg-c);border:1px solid var(--bo);
+  border-radius:16px;padding:16px;margin-bottom:10px;
+}
+.weak-bar-row{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:10px;
+}
+.weak-topic-name{font-size:14px;font-weight:600;color:var(--t1)}
+.weak-track{height:7px;background:var(--bg-r);border-radius:99px;overflow:hidden}
+.weak-track-fill{
+  height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--red),#F97316);
+  transition:width 1s cubic-bezier(.16,1,.3,1);
+}
+.weak-note{font-size:11px;color:var(--t3);margin-top:7px}
+/* ═══════════ PROFILE ═══════════ */
+.profile-hero{
+  margin:14px 20px 0;border-radius:22px;padding:26px 20px;
+  background:linear-gradient(135deg,#0c1f3a,#0f1a2e);
+  border:1px solid rgba(34,211,238,.12);
+  display:flex;gap:16px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.profile-hero::after{
+  content:'';position:absolute;right:-30px;top:-30px;
+  width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,.08),transparent 70%);
+}
+.avatar-wrap{position:relative;flex-shrink:0}
+.avatar{
+  width:72px;height:72px;border-radius:22px;
+  background:linear-gradient(135deg,#0E7490,#4338CA);
+  display:flex;align-items:center;justify-content:center;font-size:28px;
+  border:2px solid rgba(34,211,238,.25);
+  box-shadow:0 0 20px rgba(34,211,238,.2);
+}
+.rank-badge{
+  position:absolute;bottom:-6px;right:-6px;
+  background:var(--amber);color:#07090F;
+  font-size:9px;font-weight:900;padding:2px 7px;
+  border-radius:99px;border:2px solid var(--bg-s);
+}
+.profile-name{font-size:18px;font-weight:800;color:var(--t1)}
+.profile-sub{font-size:12px;color:var(--t3);margin-top:2px}
+.xp-label{font-size:10px;font-weight:700;color:var(--cyan);letter-spacing:1px;margin-top:10px;margin-bottom:5px}
+.xp-track{height:5px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.xp-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet));width:74%}
+.profile-stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 20px}
+.profile-stat-card{
+  background:var(--bg-c);border:1px solid var(--bo);
+  border-radius:18px;padding:16px;position:relative;overflow:hidden;
+}
+.profile-stat-card::before{
+  content:'';position:absolute;inset:0;
+  border-radius:inherit;pointer-events:none;
+}
+.psc-1::before{background:radial-gradient(ellipse at top left,var(--cyd),transparent 60%)}
+.psc-2::before{background:radial-gradient(ellipse at top right,var(--amd),transparent 60%)}
+.psc-3::before{background:radial-gradient(ellipse at bottom left,var(--vid),transparent 60%)}
+.psc-4::before{background:radial-gradient(ellipse at bottom right,var(--gnd),transparent 60%)}
+.pstat-value{font-family:var(--fs);font-size:28px;color:var(--t1);line-height:1}
+.pstat-label{font-size:11px;font-weight:600;color:var(--t3);margin-top:5px}
+.achievement-card{
+  background:var(--bg-c);border:1px solid var(--bo);border-radius:14px;
+  padding:13px 16px;display:flex;gap:13px;align-items:center;margin-bottom:9px;
+}
+.ach-icon{font-size:22px;flex-shrink:0}
+.ach-name{font-size:13.5px;font-weight:600;color:var(--t1)}
+.ach-desc{font-size:11px;color:var(--t3);margin-top:2px}
+.ach-right{margin-left:auto;flex-shrink:0}
+/* ═══════════ BOTTOM NAV ═══════════ */
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:480px;height:var(--nav);
+  background:var(--bg-s);border-top:1px solid var(--bo);
+  display:flex;z-index:100;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+}
+.nav-button{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;
+  border:none;background:transparent;cursor:pointer;
+  color:var(--t3);font-family:var(--f);
+  font-size:10px;font-weight:500;
+  transition:color .2s,transform .15s;
+  padding:6px 4px;position:relative;
+}
+.nav-button:hover:not(.nav-active){color:var(--t2)}
+.nav-button.nav-active{color:var(--cyan);font-weight:700}
+.nav-button.nav-active::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:32px;height:2px;border-radius:0 0 4px 4px;background:var(--cyan);
+  box-shadow:0 0 8px rgba(34,211,238,.5);
+}
+.nav-button.nav-active svg{filter:drop-shadow(0 0 5px rgba(34,211,238,.5))}
+.nav-icon{width:22px;height:22px}
+.battle-nav-inner{
+  width:48px;height:48px;border-radius:16px;margin-top:-4px;
+  background:linear-gradient(135deg,var(--violet),#4338CA);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(124,58,237,.45);
+  transition:transform .2s,box-shadow .2s;
+}
+.nav-button.nav-active .battle-nav-inner{
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  box-shadow:0 4px 20px rgba(34,211,238,.4);
+  transform:translateY(-2px);
+}
+.nav-button.nav-battle.nav-active::before{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- STATUS BAR -->
+<div class="statusbar">
+  <span style="font-weight:800">9:41</span>
+  <div class="sb-right">
+    <div class="signal"><span></span><span></span><span></span></div>
+    <svg width="15" height="11" viewBox="0 0 15 11" fill="none">
+      <path d="M7.5 2.5C9.2 2.5 10.7 3.1 11.9 4.1L13.5 2.5C11.9 1 9.8 0 7.5 0S3.1 1 1.5 2.5L3.1 4.1C4.3 3.1 5.8 2.5 7.5 2.5Z" fill="#94A3B8"/>
+      <path d="M7.5 5C8.6 5 9.6 5.4 10.4 6.1L12 4.5C10.8 3.5 9.2 3 7.5 3S4.2 3.5 3 4.5L4.6 6.1C5.4 5.4 6.4 5 7.5 5Z" fill="#94A3B8"/>
+      <circle cx="7.5" cy="9" r="2" fill="#94A3B8"/>
+    </svg>
+    <div class="battery"><div class="battery-fill"></div></div>
+  </div>
+</div>
+
+<!-- ══════════ SCREEN: ASK & CHAT ══════════ -->
+<section class="screen active" id="screen-chat">
+  <div class="screen-header anim-1">
+    <span class="screen-tag tag-cyan">NEET AI</span>
+    <h1 class="screen-title">Ask &amp; Chat</h1>
+    <p class="screen-subtitle">Your intelligent NEET tutor</p>
+  </div>
+  <div style="padding:16px 20px 12px">
+    <div class="ai-bar anim-2">
+      <div class="ai-orb"></div>
+      <div>
+        <div class="ai-name">Battlefield AI</div>
+        <div class="ai-status"><span class="status-dot"></span>Online &middot; Ready to help</div>
+      </div>
+      <span class="badge badge-cyan">GPT-4</span>
+    </div>
+  </div>
+  <div class="chatbox anim-3" id="chatBox" style="margin:0 20px">
+    <div class="chat-empty-state" id="chatEmpty">
+      <div style="font-size:32px">🧠</div>
+      <p style="font-size:15px;font-weight:700;color:var(--t1)">Ask anything, NEET.</p>
+      <p style="font-size:13px;color:var(--t3);line-height:1.6">Physics, Chemistry, Biology &mdash;<br>expert answers instantly.</p>
+    </div>
+  </div>
+  <div class="anim-4" style="padding:12px 20px 8px">
+    <p style="font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--t3);margin-bottom:9px">QUICK TOPICS</p>
+    <div class="topic-chips">
+      <button class="topic-chip" onclick="fillQuestion('Explain Photosynthesis')">🌿 Photosynthesis</button>
+      <button class="topic-chip" onclick="fillQuestion('What are Newton\'s Laws?')">🍎 Newton's Laws</button>
+      <button class="topic-chip" onclick="fillQuestion('Explain Organic Chemistry basics')">⚗️ Organic Chem</button>
+      <button class="topic-chip" onclick="fillQuestion('What is Cell Division?')">🔬 Cell Division</button>
+      <button class="topic-chip" onclick="fillQuestion('Explain Thermodynamics')">🌡️ Thermodynamics</button>
+    </div>
+  </div>
+  <div class="chat-input-area anim-5">
+    <input class="chat-input" id="chatInput" type="text"
+      placeholder="Type your NEET question…" autocomplete="off"
+      onkeydown="if(event.key==='Enter')sendMessage()"/>
+    <button class="send-button" onclick="sendMessage()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="#07090F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"/>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<!-- ══════════ SCREEN: BATTLEGROUND ══════════ -->
+<section class="screen" id="screen-battle">
+
+  <!-- Battle Home -->
+  <div id="battle-home">
+    <div class="screen-header anim-1">
+      <span class="screen-tag tag-amber">CHALLENGE MODE</span>
+      <h1 class="screen-title">Battleground ⚔️</h1>
+      <p class="screen-subtitle">Test yourself under fire</p>
+    </div>
+    <div style="padding:14px 20px 0" class="anim-2">
+      <div class="battle-hero">
+        <div class="hero-badge">⚡ SEASON 1 ACTIVE</div>
+        <h2 class="hero-title">Ready for<br><em>Battle?</em></h2>
+        <p class="hero-subtitle">5 rounds &middot; Increasing difficulty &middot; AI-powered feedback</p>
+        <button class="btn btn-amber" style="width:auto;padding:13px 28px;animation:none" onclick="enterBattle()">🚀 Enter Battle</button>
+      </div>
+    </div>
+    <div class="battle-stats-row anim-3">
+      <div class="battle-stat"><div class="bstat-value" id="homeStatBattles">0</div><div class="bstat-label">Battles</div></div>
+      <div class="battle-stat"><div class="bstat-value" id="homeStatBest">—</div><div class="bstat-label">Best Score</div></div>
+      <div class="battle-stat"><div class="bstat-value" id="homeStatStreak">—</div><div class="bstat-label">Best Streak</div></div>
+    </div>
+    <div class="card round-card anim-4">
+      <p class="section-label">Round Breakdown</p>
+      <div class="round-row"><span>Round 1</span><span class="badge badge-green">Easy</span></div>
+      <div class="round-row"><span>Round 2</span><span class="badge badge-cyan">Medium</span></div>
+      <div class="round-row"><span>Round 3</span><span class="badge badge-amber">Hard</span></div>
+      <div class="round-row"><span>Round 4</span><span class="badge badge-violet">Expert</span></div>
+      <div class="round-row"><span>Round 5</span><span class="badge badge-red">Master</span></div>
+      <p class="round-note">⚡ Difficulty scales with each round</p>
+    </div>
+  </div>
+
+  <!-- Round Intro -->
+  <div id="battle-round-intro" class="hidden">
+    <div class="round-intro-wrap">
+      <p class="ri-eyebrow">Get Ready For</p>
+      <div class="ri-big-number" id="roundIntroNumber">1</div>
+      <div class="ri-of-five">of 5</div>
+      <div class="ri-badges-row">
+        <span id="roundIntroDiff" class="badge badge-green">Easy</span>
+        <span id="roundIntroSubject" class="badge badge-cyan">Physics</span>
+      </div>
+      <p class="ri-hint">You have 30 seconds per question</p>
+    </div>
+  </div>
+
+  <!-- Question -->
+  <div id="battle-question" class="hidden">
+    <div class="question-hud">
+      <div class="hud-pill">
+        <div class="hud-value" id="hudRound">1/5</div>
+        <div class="hud-label">Round</div>
+      </div>
+      <div class="timer-wrap">
+        <svg class="timer-svg" viewBox="0 0 56 56">
+          <circle class="timer-bg-circle" cx="28" cy="28" r="22" fill="none" stroke-width="3.5"/>
+          <circle class="timer-ring" id="timerRing" cx="28" cy="28" r="22" fill="none"
+            stroke-width="3.5" stroke-dasharray="138.2" stroke-dashoffset="0"
+            transform="rotate(-90 28 28)"/>
+        </svg>
+        <span class="timer-number" id="timerNumber">30</span>
+      </div>
+      <div class="hud-pill">
+        <div class="hud-value" id="hudScore">0</div>
+        <div class="hud-label">Score</div>
+      </div>
+    </div>
+    <div class="sub-hud">
+      <div class="sub-hud-item correct-color">✅ <span id="hudCorrect">0</span> Correct</div>
+      <div class="sub-hud-item wrong-color">❌ <span id="hudWrong">0</span> Wrong</div>
+      <div class="sub-hud-item streak-color">🔥 <span id="hudStreak">0</span> Streak</div>
+    </div>
+    <div class="progress-dots" id="progressDots"></div>
+    <div class="question-card">
+      <div class="question-tags">
+        <span id="questionSubject" class="badge badge-cyan">Physics</span>
+        <span id="questionDifficulty" class="badge badge-green">Easy</span>
+      </div>
+      <p class="question-text" id="questionText">Loading...</p>
+      <div class="options-container" id="optionsContainer"></div>
+    </div>
+    <div class="streak-badge hidden" id="streakBadge">🔥 On a streak! Keep going!</div>
+  </div>
+
+  <!-- Results -->
+  <div id="battle-results" class="hidden" style="padding:18px 20px 28px">
+    <div class="results-hero">
+      <div class="result-emoji" id="resultEmoji">🏆</div>
+      <div class="result-rating-title" id="resultRating">NEET Warrior</div>
+      <div class="result-score-big"><span id="resultScore">5</span><span>/ 5</span></div>
+      <p class="result-message" id="resultMessage">Amazing performance!</p>
+    </div>
+    <div class="results-grid">
+      <div class="result-stat"><div class="rs-value" id="resultAccuracy">100%</div><div class="rs-label">Accuracy</div></div>
+      <div class="result-stat"><div class="rs-value" id="resultMaxStreak">5</div><div class="rs-label">Best Streak</div></div>
+      <div class="result-stat"><div class="rs-value" id="resultCorrect">5</div><div class="rs-label">Correct</div></div>
+      <div class="result-stat"><div class="rs-value" id="resultWrong">0</div><div class="rs-label">Wrong</div></div>
+    </div>
+    <button class="btn btn-cyan" style="margin-bottom:10px" onclick="enterBattle()">⚔️ Play Again</button>
+    <button class="btn btn-ghost" onclick="goToMistakes()">📋 View Mistakes</button>
+  </div>
+
+</section>
+
+<!-- ══════════ SCREEN: HISTORY ══════════ -->
+<section class="screen" id="screen-history">
+  <div class="screen-header anim-1">
+    <span class="screen-tag tag-violet">Sessions</span>
+    <h1 class="screen-title">History</h1>
+    <p class="screen-subtitle">All your past activity</p>
+  </div>
+  <div class="filter-row anim-2">
+    <button class="filter-btn active" data-filter="all" onclick="setHistoryFilter(this,'all')">All</button>
+    <button class="filter-btn" data-filter="battle" onclick="setHistoryFilter(this,'battle')">Battles</button>
+    <button class="filter-btn" data-filter="question" onclick="setHistoryFilter(this,'question')">Questions</button>
+  </div>
+  <div id="historyEmpty" class="empty-state hidden">
+    <div class="empty-icon" style="background:var(--cyd)">📋</div>
+    <p class="empty-title">No history yet</p>
+    <p class="empty-sub">Complete a battle or ask a question to see it here.</p>
+  </div>
+  <div class="history-list" id="historyList"></div>
+</section>
+
+<!-- ══════════ SCREEN: MISTAKES ══════════ -->
+<section class="screen" id="screen-mistakes">
+  <div class="screen-header anim-1">
+    <span class="screen-tag tag-red">Weak Zones</span>
+    <h1 class="screen-title">Mistakes</h1>
+    <p class="screen-subtitle">Areas needing your attention</p>
+  </div>
+  <div id="mistakesEmpty" class="empty-state">
+    <div class="empty-icon" style="background:var(--rdd)">🔍</div>
+    <p class="empty-title">No mistakes yet</p>
+    <p class="empty-sub">Complete a Battle to track wrong answers here.</p>
+  </div>
+  <div class="mistakes-list" id="mistakesList"></div>
+  <div id="weakTopicsSection" class="weak-topics-section hidden">
+    <p class="section-label">Weak Topics</p>
+    <div id="weakTopicsList"></div>
+  </div>
+</section>
+
+<!-- ══════════ SCREEN: PROFILE ══════════ -->
+<section class="screen" id="screen-profile">
+  <div class="screen-header anim-1">
+    <span class="screen-tag tag-green">Commander</span>
+    <h1 class="screen-title">Profile</h1>
+    <p class="screen-subtitle">Your NEET war record</p>
+  </div>
+  <div class="profile-hero anim-2">
+    <div class="avatar-wrap">
+      <div class="avatar">🎓</div>
+      <div class="rank-badge">GOLD</div>
+    </div>
+    <div style="flex:1;min-width:0">
+      <div class="profile-name">Arjun Sharma</div>
+      <div class="profile-sub">arjun@email.com &middot; NEET 2025</div>
+      <div class="xp-label">XP &middot; 2,450 / 3,000</div>
+      <div class="xp-track"><div class="xp-fill"></div></div>
+    </div>
+  </div>
+  <div class="profile-stats-grid anim-3">
+    <div class="profile-stat-card psc-1"><div class="pstat-value" id="profileQuestionsAsked">0</div><div class="pstat-label">Questions Asked</div></div>
+    <div class="profile-stat-card psc-2"><div class="pstat-value" id="profileBattlesPlayed">0</div><div class="pstat-label">Battles Played</div></div>
+    <div class="profile-stat-card psc-3"><div class="pstat-value" id="profileAvgAccuracy">—</div><div class="pstat-label">Avg Accuracy</div></div>
+    <div class="profile-stat-card psc-4"><div class="pstat-value" id="profileBestStreak">—</div><div class="pstat-label">Best Streak</div></div>
+  </div>
+  <div style="padding:0 20px 20px" class="anim-4">
+    <p class="section-label">Achievements</p>
+    <div class="achievement-card">
+      <div class="ach-icon">🏆</div>
+      <div><div class="ach-name">First Blood</div><div class="ach-desc">Won your first battle</div></div>
+      <div class="ach-right"><span class="badge badge-amber">Earned</span></div>
+    </div>
+    <div class="achievement-card">
+      <div class="ach-icon">🔥</div>
+      <div><div class="ach-name">On Fire</div><div class="ach-desc">5-day study streak</div></div>
+      <div class="ach-right"><span class="badge badge-amber">Earned</span></div>
+    </div>
+    <div class="achievement-card" style="opacity:.4">
+      <div class="ach-icon">⚡</div>
+      <div><div class="ach-name">Speed Demon</div><div class="ach-desc">Answer in under 5 seconds</div></div>
+      <div class="ach-right"><span class="badge badge-muted">Locked</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ BOTTOM NAV ══════════ -->
+<nav class="bottom-nav">
+  <button class="nav-button nav-active" data-screen="chat">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <span>Ask AI</span>
+  </button>
+  <button class="nav-button" data-screen="history">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="10"/>
+      <polyline points="12 6 12 12 16 14"/>
+    </svg>
+    <span>History</span>
+  </button>
+  <button class="nav-button nav-battle" data-screen="battle">
+    <div class="battle-nav-inner">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </svg>
+    </div>
+    <span style="margin-top:2px">Battle</span>
+  </button>
+  <button class="nav-button" data-screen="mistakes">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="8" x2="12" y2="12"/>
+      <line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <span>Mistakes</span>
+  </button>
+  <button class="nav-button" data-screen="profile">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+      <circle cx="12" cy="7" r="4"/>
+    </svg>
+    <span>Profile</span>
+  </button>
+</nav>
+
+</div><!-- /app -->
+
+<!-- ══════════ COUNTDOWN OVERLAY ══════════ -->
+<div id="countdownOverlay" class="countdown-overlay hidden">
+  <p class="countdown-label" id="countdownLabel">Get Ready!</p>
+  <div class="countdown-number" id="countdownNumber">3</div>
+  <p class="countdown-sub" id="countdownSub">Sharpen your mind...</p>
+</div>
+
+<!-- ══════════ FEEDBACK OVERLAY ══════════ -->
+<div class="feedback-overlay hidden" id="feedbackOverlay">
+  <div class="feedback-backdrop"></div>
+  <div class="feedback-sheet" id="feedbackSheet">
+    <div class="sheet-handle"></div>
+    <div class="feedback-icon" id="feedbackIcon">✅</div>
+    <div class="feedback-title" id="feedbackTitle">Excellent!</div>
+    <div class="feedback-points" id="feedbackPoints">+1 Point 🎯</div>
+    <div class="correct-answer-box hidden" id="correctAnswerBox">
+      <span class="correct-answer-label">CORRECT ANSWER</span>
+      <span class="correct-answer-text" id="correctAnswerText"></span>
+    </div>
+    <div class="explanation-box">
+      <div class="explanation-label">EXPLANATION</div>
+      <div class="explanation-text" id="explanationText"></div>
+    </div>
+    <button class="btn btn-cyan" onclick="proceedToNextRound()">Continue →</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  QUESTION BANK — 25 NEET MCQs (5 per difficulty level)
+// ═══════════════════════════════════════════════════════════════
+var QUESTION_BANK = {
+  easy: [
+    { subject:'Physics', question:'What is the SI unit of force?',
+      options:['Joule','Newton','Pascal','Watt'], correct:1,
+      explanation:'Newton (N) is the SI unit of force. It equals the force needed to accelerate a 1 kg mass at 1 m/s². Named after Sir Isaac Newton. 1 N = 1 kg·m/s².' },
+    { subject:'Chemistry', question:'What is the atomic number of Carbon?',
+      options:['4','6','8','12'], correct:1,
+      explanation:'Carbon (C) has atomic number 6, meaning 6 protons in its nucleus. Its mass number is 12. Carbon forms 4 covalent bonds and is the basis of all organic compounds.' },
+    { subject:'Botany', question:'Which organelle is called the "powerhouse of the cell"?',
+      options:['Nucleus','Ribosome','Mitochondria','Chloroplast'], correct:2,
+      explanation:'Mitochondria produce ATP through cellular respiration, earning the title "powerhouse of the cell." They have a double membrane; inner folds called cristae increase surface area for ATP synthesis.' },
+    { subject:'Zoology', question:'Which is the largest organ of the human body?',
+      options:['Liver','Brain','Lungs','Skin'], correct:3,
+      explanation:'Skin is the largest organ, covering approximately 1.5–2 m² of surface area. It provides protection, regulates temperature, allows sensation, and synthesises vitamin D.' },
+    { subject:'Chemistry', question:'Which is the most electronegative element in the periodic table?',
+      options:['Oxygen','Chlorine','Nitrogen','Fluorine'], correct:3,
+      explanation:'Fluorine (F) is the most electronegative element with a Pauling value of 3.98. Electronegativity increases across a period and up a group in the periodic table.' }
+  ],
+  medium: [
+    { subject:'Physics', question:"According to Newton's Second Law, force is equal to:",
+      options:['mass × velocity','mass × acceleration','mass × distance','mass × time'], correct:1,
+      explanation:"F = ma (Newton's 2nd Law). Net force equals mass times acceleration. This explains why heavier objects require more force to achieve the same acceleration as lighter objects." },
+    { subject:'Chemistry', question:'The pH of pure water at 25°C is:',
+      options:['0','5','7','14'], correct:2,
+      explanation:'Pure water at 25°C is neutral with pH 7, because [H⁺] = [OH⁻] = 10⁻⁷ mol/L. pH below 7 is acidic; above 7 is basic. Temperature affects the neutral point.' },
+    { subject:'Botany', question:'The Calvin cycle (dark reaction) occurs in which part of the chloroplast?',
+      options:['Thylakoid membrane','Grana','Stroma','Outer membrane'], correct:2,
+      explanation:'The Calvin cycle occurs in the stroma of chloroplasts. It uses ATP and NADPH from light reactions to fix CO₂ into organic molecules. The first stable product is 3-PGA.' },
+    { subject:'Zoology', question:'Which enzyme is responsible for protein digestion in the stomach?',
+      options:['Lipase','Amylase','Pepsin','Trypsin'], correct:2,
+      explanation:'Pepsin is the main protease in the stomach, secreted as inactive pepsinogen and activated by HCl (optimum pH 1.5–2). Trypsin works in the small intestine, not the stomach.' },
+    { subject:'Chemistry', question:'The hybridization of the water (H₂O) molecule is:',
+      options:['sp','sp²','sp³','sp³d'], correct:2,
+      explanation:'Water has sp³ hybridization. Oxygen has 2 bonding pairs + 2 lone pairs = 4 electron pairs. Lone pair repulsion reduces the bond angle from 109.5° to 104.5°, giving water its V-shape.' }
+  ],
+  hard: [
+    { subject:'Physics', question:'The de Broglie wavelength formula is:',
+      options:['λ = mv/h','λ = h/mv','λ = hv/m','λ = m/hv'], correct:1,
+      explanation:'de Broglie wavelength: λ = h/p = h/mv, where h = 6.626×10⁻³⁴ J·s. This showed matter has wave properties, confirmed by the Davisson-Germer electron diffraction experiment (1927).' },
+    { subject:'Chemistry', question:'For N₂ + 3H₂ ⇌ 2NH₃, increasing pressure will:',
+      options:['Shift equilibrium left','Shift equilibrium right (more NH₃)','Have no effect','Only increase temperature'], correct:1,
+      explanation:'Le Chatelier\'s principle: increasing pressure favours fewer moles of gas. Left = 1+3=4 moles; Right = 2 moles. Equilibrium shifts RIGHT, producing more NH₃. Basis of the industrial Haber process.' },
+    { subject:'Botany', question:'The first stable product of the C3 (Calvin) cycle is:',
+      options:['Glucose','Pyruvate','3-Phosphoglycerate (3-PGA)','Oxaloacetate'], correct:2,
+      explanation:'3-PGA is the first stable C3 product. CO₂ + RuBP (5C) → unstable 6C compound → two 3-PGA molecules via RuBisCO. In C4 plants, OAA (4C) is first formed in mesophyll cells.' },
+    { subject:'Zoology', question:'The sliding filament theory of muscle contraction was proposed by:',
+      options:['Ramón y Cajal','Huxley and Huxley','Sherrington','Golgi'], correct:1,
+      explanation:'Hugh Huxley and Andrew Huxley proposed the sliding filament theory in 1954. Actin (thin) filaments slide over myosin (thick) filaments without either shortening. ATP hydrolysis powers the cross-bridge cycle.' },
+    { subject:'Physics', question:'The photoelectric effect demonstrates the _____ nature of light:',
+      options:['Wave','Particle (quantum)','Electromagnetic','Transverse wave'], correct:1,
+      explanation:'The photoelectric effect proves light is quantised (particle nature). Einstein (1905) explained it using photons with energy E = hν. Frequency, not intensity, determines whether electrons are emitted.' }
+  ],
+  expert: [
+    { subject:'Physics', question:'Heisenberg\'s Uncertainty Principle states that Δx · Δp ≥:',
+      options:['h','h/2','h/4π','h/2π'], correct:2,
+      explanation:'Δx·Δp ≥ ℏ/2 = h/4π. We cannot simultaneously know exact position (Δx) and momentum (Δp) of a particle. This is a fundamental quantum limit, not a measurement error. ℏ = h/2π.' },
+    { subject:'Chemistry', question:"Markovnikov's rule applies to which type of addition reaction?",
+      options:['Free radical addition','Electrophilic addition','Nucleophilic addition','Elimination'], correct:1,
+      explanation:"Markovnikov's rule: in electrophilic addition to alkenes, H⁺ adds to the carbon bearing more H atoms, forming the more stable carbocation. Anti-Markovnikov addition occurs via free-radical mechanism." },
+    { subject:'Botany', question:'Photosystem I (P700) absorbs light maximally at:',
+      options:['660 nm','680 nm','700 nm','730 nm'], correct:2,
+      explanation:'PS I absorbs maximally at 700 nm (P700); PS II at 680 nm (P680). In the Z-scheme: H₂O → PS II → plastoquinone → Cyt b6f → plastocyanin → PS I → ferredoxin → NADPH.' },
+    { subject:'Zoology', question:'The resting membrane potential of a typical neuron is approximately:',
+      options:['-40 mV','+70 mV','-70 mV','+40 mV'], correct:2,
+      explanation:'-70 mV (inside negative relative to outside). Maintained by Na⁺/K⁺ ATPase (3 Na⁺ out, 2 K⁺ in), K⁺ leak channels open at rest, and large intracellular anions.' },
+    { subject:'Chemistry', question:"Hund's rule of maximum multiplicity states that electrons in degenerate orbitals:",
+      options:['Fill lower energy orbitals first','Cannot have same quantum numbers','Occupy each orbital singly with parallel spins before pairing','Fill outer shells first'], correct:2,
+      explanation:"Hund's Rule: electrons occupy each degenerate orbital singly with parallel (↑) spins before any pairing. This minimises electron-electron repulsion. Example: Nitrogen has 2p↑ 2p↑ 2p↑." }
+  ],
+  master: [
+    { subject:'Physics', question:"According to Bohr's model, the angular momentum of an electron equals:",
+      options:['mvr = h/2π','mvr = nh/2π','mvr = n²h','mvr = nh²'], correct:1,
+      explanation:'Bohr postulate 2: mvr = nℏ = nh/2π (n = 1,2,3...). This quantisation restricts electrons to discrete orbits. Electron transitions emit/absorb photons of energy ΔE = hν, explaining atomic spectra.' },
+    { subject:'Chemistry', question:'Which compound can exhibit geometrical (cis-trans) isomerism?',
+      options:['2-methylpropene','Propene','But-2-ene (2-butene)','2-methylbut-2-ene'], correct:2,
+      explanation:'Geometrical isomerism requires C=C with two DIFFERENT groups on each sp² carbon. But-2-ene (CH₃-CH=CH-CH₃) has -H and -CH₃ on each carbon → cis and trans isomers exist.' },
+    { subject:'Botany', question:'In C4 plants, which enzyme fixes CO₂ in mesophyll cells?',
+      options:['RuBisCO','PEP carboxylase (PEPCase)','NADP-ME','Pyruvate kinase'], correct:1,
+      explanation:'PEPCase fixes CO₂ in mesophyll cells of C4 plants, forming Oxaloacetate (4C). It has ~60× higher CO₂ affinity than RuBisCO and does NOT react with O₂, eliminating photorespiration.' },
+    { subject:'Zoology', question:'Hardy-Weinberg equilibrium is maintained when:',
+      options:['Natural selection is acting','Large population with random mating and no disturbing forces','Frequent mutation occurs','Migration introduces new alleles regularly'], correct:1,
+      explanation:'H-W law (p²+2pq+q²=1) requires: large population, random mating, no mutation, no migration, no natural selection. Real populations deviate due to drift, selection, and gene flow — driving evolution.' },
+    { subject:'Chemistry', question:'Which of the following acts as a Lewis acid?',
+      options:['NH₃','H₂O','BF₃','NaOH'], correct:2,
+      explanation:'A Lewis acid accepts an electron pair. BF₃ has an empty p-orbital on boron and readily accepts lone pairs. NH₃ and H₂O donate lone pairs (Lewis bases). NaOH is a Brønsted-Lowry base.' }
+  ]
+};
+
+var DIFFICULTY_ORDER = ['easy', 'medium', 'hard', 'expert', 'master'];
+var DIFFICULTY_LABELS = { easy:'Easy', medium:'Medium', hard:'Hard', expert:'Expert', master:'Master' };
+var DIFFICULTY_BADGE  = { easy:'badge-green', medium:'badge-cyan', hard:'badge-amber', expert:'badge-violet', master:'badge-red' };
+var SUBJECT_BADGE     = { Physics:'badge-cyan', Chemistry:'badge-amber', Botany:'badge-green', Zoology:'badge-violet' };
+
+var CORRECT_MESSAGES = [
+  { icon:'🎯', msg:'Dead On Target!' },
+  { icon:'🔥', msg:"You're On Fire!" },
+  { icon:'⚡', msg:'Lightning Reflexes!' },
+  { icon:'🧠', msg:'Big Brain Moment!' },
+  { icon:'🏆', msg:'Future Doctor!' },
+  { icon:'✨', msg:'Absolutely Brilliant!' },
+  { icon:'💎', msg:'Flawless Answer!' },
+  { icon:'🚀', msg:'Keep Skyrocketing!' },
+  { icon:'👑', msg:'Champion Move!' },
+  { icon:'🌟', msg:'Outstanding!' }
+];
+
+var RATINGS = [
+  { min:0, max:1, icon:'🌱', title:'Beginner',    color:'var(--t3)' },
+  { min:2, max:3, icon:'📚', title:'Learner',     color:'var(--cyan)' },
+  { min:4, max:4, icon:'⚡', title:'Advanced',    color:'var(--amber)' },
+  { min:5, max:5, icon:'🏆', title:'NEET Warrior',color:'var(--violet)' }
+];
+
+var RESULT_MESSAGES = [
+  'Every expert was once a beginner. Keep pushing! 💪',
+  'Learning takes courage. Review your mistakes and try again! 📖',
+  "Solid effort! You're getting stronger each round. 🌟",
+  'Great performance! One more push for perfection! 🔥',
+  'PERFECT SCORE! You are ready for NEET! 🏆'
+];
+
+// ═══════════════════════════════════════════════════════════════
+//  BATTLE STATE
+// ═══════════════════════════════════════════════════════════════
+var Battle = {
+  questions:    [],
+  round:        0,
+  score:        0,
+  correct:      0,
+  wrong:        0,
+  streak:       0,
+  maxStreak:    0,
+  roundResults: [],
+  answered:     false,
+  timerID:      null,
+  timeLeft:     30
+};
+
+function resetBattle() {
+  Battle.questions    = [];
+  Battle.round        = 0;
+  Battle.score        = 0;
+  Battle.correct      = 0;
+  Battle.wrong        = 0;
+  Battle.streak       = 0;
+  Battle.maxStreak    = 0;
+  Battle.roundResults = [];
+  Battle.answered     = false;
+  stopTimer();
+  Battle.timerID  = null;
+  Battle.timeLeft = 30;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  BATTLE CONTROLLER
+// ═══════════════════════════════════════════════════════════════
+function enterBattle() {
+  resetBattle();
+  Battle.questions = DIFFICULTY_ORDER.map(function(diff) {
+    var pool = QUESTION_BANK[diff];
+    return pool[Math.floor(Math.random() * pool.length)];
+  });
+  showBattlePhase('countdown');
+  startCountdown();
+}
+
+function startCountdown() {
+  var overlay   = document.getElementById('countdownOverlay');
+  var numEl     = document.getElementById('countdownNumber');
+  var subEl     = document.getElementById('countdownSub');
+  var labelEl   = document.getElementById('countdownLabel');
+  overlay.classList.remove('hidden');
+  var count = 3;
+  labelEl.textContent = 'Get Ready!';
+  function tick() {
+    if (count > 0) {
+      numEl.className = 'countdown-number';
+      void numEl.offsetWidth;
+      numEl.className = 'countdown-number countdown-pop';
+      numEl.textContent = count;
+      subEl.textContent = count === 3 ? 'Sharpen your mind...' : count === 2 ? 'Focus...' : 'Here we go!';
+      count--;
+      setTimeout(tick, 900);
+    } else {
+      numEl.className = 'countdown-number go-text countdown-pop';
+      numEl.textContent = 'GO!';
+      labelEl.textContent = 'Round 1 starting!';
+      subEl.textContent = '';
+      setTimeout(function() {
+        overlay.classList.add('hidden');
+        showRoundIntro();
+      }, 800);
+    }
+  }
+  tick();
+}
+
+function showRoundIntro() {
+  showBattlePhase('roundIntro');
+  var q    = Battle.questions[Battle.round];
+  var diff = DIFFICULTY_ORDER[Battle.round];
+  document.getElementById('roundIntroNumber').textContent = Battle.round + 1;
+  var diffEl = document.getElementById('roundIntroDiff');
+  diffEl.textContent = DIFFICULTY_LABELS[diff];
+  diffEl.className   = 'badge ' + DIFFICULTY_BADGE[diff];
+  var subjEl = document.getElementById('roundIntroSubject');
+  subjEl.textContent = q.subject;
+  subjEl.className   = 'badge ' + (SUBJECT_BADGE[q.subject] || 'badge-cyan');
+  setTimeout(loadQuestion, 1800);
+}
+
+function loadQuestion() {
+  showBattlePhase('question');
+  var q    = Battle.questions[Battle.round];
+  var diff = DIFFICULTY_ORDER[Battle.round];
+  Battle.answered = false;
+  // Update HUD
+  document.getElementById('hudRound').textContent   = (Battle.round + 1) + '/5';
+  document.getElementById('hudScore').textContent    = Battle.score;
+  document.getElementById('hudCorrect').textContent  = Battle.correct;
+  document.getElementById('hudWrong').textContent    = Battle.wrong;
+  document.getElementById('hudStreak').textContent   = Battle.streak;
+  // Progress dots
+  renderProgressDots();
+  // Subject / Difficulty badges
+  var subjEl = document.getElementById('questionSubject');
+  subjEl.textContent = q.subject;
+  subjEl.className   = 'badge ' + (SUBJECT_BADGE[q.subject] || 'badge-cyan');
+  var diffEl = document.getElementById('questionDifficulty');
+  diffEl.textContent = DIFFICULTY_LABELS[diff];
+  diffEl.className   = 'badge ' + DIFFICULTY_BADGE[diff];
+  // Question text
+  document.getElementById('questionText').textContent = q.question;
+  // Build options
+  var container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+  var letters = ['A','B','C','D'];
+  q.options.forEach(function(opt, i) {
+    var btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML =
+      '<span class="option-letter">' + letters[i] + '</span>' +
+      '<span class="option-text">' + opt + '</span>';
+    btn.onclick = (function(idx) {
+      return function() { selectAnswer(idx); };
+    })(i);
+    container.appendChild(btn);
+  });
+  // Streak badge
+  var sb = document.getElementById('streakBadge');
+  if (Battle.streak >= 2) {
+    sb.textContent = '🔥 ' + Battle.streak + ' in a row! Keep going!';
+    sb.classList.remove('hidden');
+  } else {
+    sb.classList.add('hidden');
+  }
+  // Start timer
+  startTimer();
+}
+
+function selectAnswer(idx) {
+  if (Battle.answered) return;
+  Battle.answered = true;
+  stopTimer();
+  var q         = Battle.questions[Battle.round];
+  var isTimeout = (idx === -1);
+  var isCorrect = (!isTimeout && idx === q.correct);
+  // Highlight options
+  var btns = document.querySelectorAll('.option-btn');
+  btns.forEach(function(btn, i) {
+    btn.disabled = true;
+    if (i === q.correct) btn.classList.add('opt-correct');
+  });
+  if (!isCorrect && !isTimeout) {
+    btns[idx].classList.add('opt-wrong');
+  }
+  // Update state
+  if (isCorrect) {
+    Battle.score++;
+    Battle.correct++;
+    Battle.streak++;
+    if (Battle.streak > Battle.maxStreak) Battle.maxStreak = Battle.streak;
+  } else {
+    Battle.wrong++;
+    Battle.streak = 0;
+    saveMistake({
+      subject: q.subject,
+      question: q.question,
+      yourAnswer: isTimeout ? '(Time out)' : q.options[idx],
+      correctAnswer: q.options[q.correct],
+      explanation: q.explanation,
+      time: new Date().toISOString()
+    });
+  }
+  Battle.roundResults.push({ correct: isCorrect });
+  setTimeout(function() {
+    showFeedback(isCorrect, isTimeout, q, idx);
+  }, 450);
+}
+
+function showFeedback(isCorrect, isTimeout, q, idx) {
+  var overlay = document.getElementById('feedbackOverlay');
+  var sheet   = document.getElementById('feedbackSheet');
+  var iconEl  = document.getElementById('feedbackIcon');
+  var titleEl = document.getElementById('feedbackTitle');
+  var ptsEl   = document.getElementById('feedbackPoints');
+  var corBox  = document.getElementById('correctAnswerBox');
+  var corTxt  = document.getElementById('correctAnswerText');
+  var expTxt  = document.getElementById('explanationText');
+
+  if (isTimeout) {
+    iconEl.textContent  = '⏰';
+    titleEl.textContent = "Time's Up!";
+    titleEl.className   = 'feedback-title title-wrong';
+    sheet.className     = 'feedback-sheet sheet-wrong';
+    ptsEl.textContent   = '';
+    corBox.classList.remove('hidden');
+    corTxt.textContent  = q.options[q.correct];
+  } else if (isCorrect) {
+    var m = CORRECT_MESSAGES[Math.floor(Math.random() * CORRECT_MESSAGES.length)];
+    iconEl.textContent  = m.icon;
+    titleEl.textContent = m.msg;
+    titleEl.className   = 'feedback-title title-correct';
+    sheet.className     = 'feedback-sheet sheet-correct';
+    ptsEl.textContent   = '+1 Point 🎯';
+    corBox.classList.add('hidden');
+  } else {
+    iconEl.textContent  = '❌';
+    titleEl.textContent = 'Not Quite Right';
+    titleEl.className   = 'feedback-title title-wrong';
+    sheet.className     = 'feedback-sheet sheet-wrong';
+    ptsEl.textContent   = '';
+    corBox.classList.remove('hidden');
+    corTxt.textContent  = q.options[q.correct];
+  }
+  expTxt.textContent = q.explanation;
+  // Sync HUD
+  document.getElementById('hudCorrect').textContent  = Battle.correct;
+  document.getElementById('hudWrong').textContent    = Battle.wrong;
+  document.getElementById('hudScore').textContent    = Battle.score;
+  document.getElementById('hudStreak').textContent   = Battle.streak;
+  overlay.classList.remove('hidden');
+}
+
+function proceedToNextRound() {
+  document.getElementById('feedbackOverlay').classList.add('hidden');
+  Battle.round++;
+  if (Battle.round >= 5) {
+    showResults();
+  } else {
+    showRoundIntro();
+  }
+}
+
+function showResults() {
+  showBattlePhase('results');
+  var acc    = Math.round((Battle.correct / 5) * 100);
+  var rating = RATINGS[0];
+  for (var i = 0; i < RATINGS.length; i++) {
+    if (Battle.correct >= RATINGS[i].min && Battle.correct <= RATINGS[i].max) {
+      rating = RATINGS[i]; break;
+    }
+  }
+  document.getElementById('resultEmoji').textContent    = rating.icon;
+  document.getElementById('resultRating').textContent   = rating.title;
+  document.getElementById('resultRating').style.color   = rating.color;
+  document.getElementById('resultScore').textContent    = Battle.correct;
+  document.getElementById('resultAccuracy').textContent = acc + '%';
+  document.getElementById('resultMaxStreak').textContent= Battle.maxStreak;
+  document.getElementById('resultCorrect').textContent  = Battle.correct;
+  document.getElementById('resultWrong').textContent    = Battle.wrong;
+  document.getElementById('resultMessage').textContent  = RESULT_MESSAGES[Battle.correct] || RESULT_MESSAGES[0];
+  saveMatch({
+    score:     Battle.correct,
+    total:     5,
+    accuracy:  acc,
+    maxStreak: Battle.maxStreak,
+    correct:   Battle.correct,
+    wrong:     Battle.wrong,
+    rating:    rating.title,
+    date:      new Date().toISOString()
+  });
+  refreshHomeStats();
+  refreshProfileStats();
+}
+
+// ─── Phase Manager ────────────────────────────────────────────
+function showBattlePhase(phase) {
+  var phases = ['battle-home','battle-round-intro','battle-question','battle-results'];
+  phases.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  });
+  var phaseMap = {
+    home:       'battle-home',
+    roundIntro: 'battle-round-intro',
+    question:   'battle-question',
+    results:    'battle-results',
+    countdown:  null
+  };
+  var targetId = phaseMap[phase];
+  if (targetId) {
+    var el = document.getElementById(targetId);
+    if (el) {
+      el.classList.remove('hidden');
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = '';
+    }
+  }
+}
+
+// ─── Progress Dots ───────────────────────────────────────────
+function renderProgressDots() {
+  var container = document.getElementById('progressDots');
+  container.innerHTML = '';
+  for (var i = 0; i < 5; i++) {
+    var dot = document.createElement('div');
+    if (i < Battle.roundResults.length) {
+      dot.className = 'progress-dot ' + (Battle.roundResults[i].correct ? 'pd-correct' : 'pd-wrong');
+    } else if (i === Battle.round) {
+      dot.className = 'progress-dot pd-current';
+    } else {
+      dot.className = 'progress-dot pd-empty';
+    }
+    container.appendChild(dot);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  TIMER — SVG circular, 30 seconds
+//  Circumference = 2 × π × 22 ≈ 138.2
+// ═══════════════════════════════════════════════════════════════
+var TIMER_CIRC  = 138.2;
+var TIMER_TOTAL = 30;
+
+function startTimer() {
+  Battle.timeLeft = TIMER_TOTAL;
+  updateTimerDisplay();
+  Battle.timerID = setInterval(function() {
+    Battle.timeLeft--;
+    updateTimerDisplay();
+    if (Battle.timeLeft <= 0) {
+      stopTimer();
+      if (!Battle.answered) selectAnswer(-1);
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (Battle.timerID) {
+    clearInterval(Battle.timerID);
+    Battle.timerID = null;
+  }
+}
+
+function updateTimerDisplay() {
+  var ring = document.getElementById('timerRing');
+  var num  = document.getElementById('timerNumber');
+  if (!ring || !num) return;
+  var ratio = Battle.timeLeft / TIMER_TOTAL;
+  ring.style.strokeDashoffset = TIMER_CIRC * (1 - ratio);
+  num.textContent = Battle.timeLeft;
+  if (Battle.timeLeft <= 5) {
+    ring.className = 'timer-ring danger';
+    num.className  = 'timer-number danger';
+  } else if (Battle.timeLeft <= 10) {
+    ring.className = 'timer-ring warning';
+    num.className  = 'timer-number warning';
+  } else {
+    ring.className = 'timer-ring';
+    num.className  = 'timer-number';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  LOCAL STORAGE HELPERS
+// ═══════════════════════════════════════════════════════════════
+function lsGet(key) {
+  try { return JSON.parse(localStorage.getItem(key) || '[]'); }
+  catch(e) { return []; }
+}
+
+function lsSet(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); }
+  catch(e) {}
+}
+
+function saveMatch(match) {
+  var matches = lsGet('nidoo_matches');
+  matches.unshift(match);
+  lsSet('nidoo_matches', matches);
+  var history = lsGet('nidoo_history');
+  history.unshift({
+    type:  'battle',
+    title: 'Battle • Score: ' + match.score + '/5 • ' + match.rating,
+    sub:   'Accuracy: ' + match.accuracy + '% · Best Streak: 🔥' + match.maxStreak,
+    time:  match.date
+  });
+  lsSet('nidoo_history', history);
+}
+
+function saveMistake(m) {
+  var mistakes = lsGet('nidoo_mistakes');
+  mistakes.unshift(m);
+  lsSet('nidoo_mistakes', mistakes);
+}
+
+function saveQuestionToHistory(text) {
+  var history = lsGet('nidoo_history');
+  history.unshift({ type:'question', title:text, sub:'', time:new Date().toISOString() });
+  lsSet('nidoo_history', history);
+}
+
+// ─── Refresh Home Stats ───────────────────────────────────────
+function refreshHomeStats() {
+  var matches = lsGet('nidoo_matches');
+  document.getElementById('homeStatBattles').textContent = matches.length;
+  if (matches.length > 0) {
+    var bestScore  = Math.max.apply(null, matches.map(function(m) { return m.score; }));
+    var bestStreak = Math.max.apply(null, matches.map(function(m) { return m.maxStreak; }));
+    document.getElementById('homeStatBest').textContent   = bestScore + '/5';
+    document.getElementById('homeStatStreak').textContent = '🔥' + bestStreak;
+  }
+}
+
+// ─── Refresh Profile Stats ────────────────────────────────────
+function refreshProfileStats() {
+  var matches = lsGet('nidoo_matches');
+  var history = lsGet('nidoo_history');
+  document.getElementById('profileBattlesPlayed').textContent  = matches.length;
+  document.getElementById('profileQuestionsAsked').textContent =
+    history.filter(function(h) { return h.type === 'question'; }).length;
+  if (matches.length > 0) {
+    var avgAcc = Math.round(
+      matches.reduce(function(s, m) { return s + m.accuracy; }, 0) / matches.length
+    );
+    var bestStreak = Math.max.apply(null, matches.map(function(m) { return m.maxStreak; }));
+    document.getElementById('profileAvgAccuracy').textContent = avgAcc + '%';
+    document.getElementById('profileBestStreak').textContent  = '🔥' + bestStreak;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  RENDER HISTORY
+// ═══════════════════════════════════════════════════════════════
+var currentHistoryFilter = 'all';
+
+function setHistoryFilter(btn, filter) {
+  document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  currentHistoryFilter = filter;
+  renderHistory();
+}
+
+function renderHistory() {
+  var list  = document.getElementById('historyList');
+  var empty = document.getElementById('historyEmpty');
+  list.innerHTML = '';
+  var all  = lsGet('nidoo_history');
+  var data = currentHistoryFilter === 'all'
+    ? all
+    : all.filter(function(h) { return h.type === currentHistoryFilter; });
+  if (data.length === 0) {
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+  data.forEach(function(item) {
+    var d   = new Date(item.time);
+    var ts  = d.toLocaleDateString('en-IN', { day:'numeric', month:'short' }) +
+              ' · ' + d.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
+    var div = document.createElement('div');
+    div.className = 'history-card';
+    div.innerHTML =
+      '<div class="history-icon ' + (item.type === 'battle' ? 'icon-battle' : 'icon-question') + '">' +
+        (item.type === 'battle' ? '⚔️' : '💬') +
+      '</div>' +
+      '<div class="history-body">' +
+        '<div class="history-title">' + item.title + '</div>' +
+        (item.sub ? '<div class="history-sub">' + item.sub + '</div>' : '') +
+        '<div class="history-meta">' + ts + '</div>' +
+      '</div>' +
+      '<div class="history-right"><span class="badge ' +
+        (item.type === 'battle' ? 'badge-amber' : 'badge-cyan') + '">' +
+        (item.type === 'battle' ? 'Battle' : 'Q&A') +
+      '</span></div>';
+    list.appendChild(div);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  RENDER MISTAKES
+// ═══════════════════════════════════════════════════════════════
+function renderMistakes() {
+  var list      = document.getElementById('mistakesList');
+  var empty     = document.getElementById('mistakesEmpty');
+  var weakList  = document.getElementById('weakTopicsList');
+  var weakSec   = document.getElementById('weakTopicsSection');
+  list.innerHTML = '';
+  weakList.innerHTML = '';
+  var mistakes = lsGet('nidoo_mistakes');
+  if (mistakes.length === 0) {
+    empty.classList.remove('hidden');
+    weakSec.classList.add('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+  weakSec.classList.remove('hidden');
+  mistakes.slice(0, 12).forEach(function(m) {
+    var div = document.createElement('div');
+    div.className = 'mistake-card';
+    div.innerHTML =
+      '<div class="mistake-head">' +
+        '<span class="badge ' + (SUBJECT_BADGE[m.subject] || 'badge-cyan') + '">' + m.subject + '</span>' +
+      '</div>' +
+      '<p class="mistake-question">' + m.question + '</p>' +
+      '<div class="mistake-answers">' +
+        '<span class="mistake-yours">✗ You: ' + m.yourAnswer + '</span>' +
+        '<span class="mistake-correct">✓ ' + m.correctAnswer + '</span>' +
+      '</div>' +
+      '<div class="mistake-explanation">' + m.explanation + '</div>';
+    list.appendChild(div);
+  });
+  // Weak topics
+  var counts = {};
+  mistakes.forEach(function(m) {
+    counts[m.subject] = (counts[m.subject] || 0) + 1;
+  });
+  var total = mistakes.length;
+  Object.keys(counts).sort(function(a,b) { return counts[b]-counts[a]; }).forEach(function(subject) {
+    var c   = counts[subject];
+    var pct = Math.round(c / total * 100);
+    var div = document.createElement('div');
+    div.className = 'weak-bar';
+    div.innerHTML =
+      '<div class="weak-bar-row">' +
+        '<span class="weak-topic-name">' + subject + '</span>' +
+        '<span class="badge badge-red">' + c + ' mistake' + (c > 1 ? 's' : '') + '</span>' +
+      '</div>' +
+      '<div class="weak-track"><div class="weak-track-fill" style="width:' + pct + '%"></div></div>' +
+      '<div class="weak-note">' + pct + '% of your total errors</div>';
+    weakList.appendChild(div);
+  });
+}
+
+function goToMistakes() {
+  navigateTo('mistakes');
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  CHAT
+// ═══════════════════════════════════════════════════════════════
+var AI_RESPONSES = {
+  photo: '🌿 <b>Photosynthesis</b><br>Plants convert sunlight + CO₂ + H₂O → glucose + O₂ using chlorophyll.<br><br><b>Equation:</b> 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂<br><b>Stages:</b> Light reactions (thylakoids) → Calvin cycle (stroma).',
+  newton: "🍎 <b>Newton's Laws</b><br>① Inertia — body stays at rest or uniform motion unless acted upon.<br>② F = ma — net force equals mass × acceleration.<br>③ Action–Reaction — every force has an equal and opposite reaction.",
+  organic: '⚗️ <b>Organic Chemistry</b><br>• Hydrocarbons: only C & H (alkanes, alkenes, alkynes)<br>• Functional groups: –OH (alcohol), –COOH (acid), –NH₂ (amine)<br>• IUPAC: longest carbon chain = parent chain<br>• Isomers: same formula, different structure.',
+  cell: '🔬 <b>Cell Division</b><br><b>Mitosis:</b> Body cells → 2 identical daughter cells (PMAT).<br><b>Meiosis:</b> Sex cells → 4 unique cells; halves chromosome number.<br>Stages: Prophase → Metaphase → Anaphase → Telophase.',
+  thermo: '🔥 <b>Thermodynamics</b><br>① ΔU = Q − W (energy conserved)<br>② Entropy of universe always increases<br>③ Entropy → 0 as T → 0 K<br><b>Key formulas:</b> Q = mcΔT &nbsp;|&nbsp; PV = nRT'
+};
+
+function getAIResponse(question) {
+  var q = question.toLowerCase();
+  if (q.indexOf('photo') !== -1 || q.indexOf('plant') !== -1) return AI_RESPONSES.photo;
+  if (q.indexOf('newton') !== -1 || (q.indexOf('law') !== -1 && q.indexOf('chem') === -1)) return AI_RESPONSES.newton;
+  if (q.indexOf('organic') !== -1 || q.indexOf('carbon') !== -1) return AI_RESPONSES.organic;
+  if (q.indexOf('cell') !== -1 || q.indexOf('mitos') !== -1 || q.indexOf('meios') !== -1) return AI_RESPONSES.cell;
+  if (q.indexOf('thermo') !== -1 || q.indexOf('entropy') !== -1 || q.indexOf('heat') !== -1) return AI_RESPONSES.thermo;
+  return '📚 <b>Great question!</b><br>"' + question.slice(0, 50) + '…" is an important NEET topic. Revise NCERT thoroughly, focus on key definitions and diagrams, then solve previous year MCQs. Consistent practice is the key to success! 💪';
+}
+
+function getTimeString() {
+  return new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
+}
+
+function addChatBubble(html, role) {
+  var emptyEl = document.getElementById('chatEmpty');
+  if (emptyEl) emptyEl.remove();
+  var box = document.getElementById('chatBox');
+  var div = document.createElement('div');
+  div.className = 'bubble ' + role;
+  div.innerHTML =
+    '<div class="bubble-text">' + html + '</div>' +
+    '<div class="bubble-time">' + (role === 'user' ? 'You' : '🤖 AI') + ' · ' + getTimeString() + '</div>';
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function showTypingIndicator() {
+  var box = document.getElementById('chatBox');
+  var div = document.createElement('div');
+  div.id = 'typingIndicator';
+  div.className = 'bubble bot';
+  div.innerHTML = '<div class="typing-indicator"><span class="dot-1"></span><span class="dot-2"></span><span class="dot-3"></span></div>';
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function sendMessage() {
+  var input    = document.getElementById('chatInput');
+  var question = input.value.trim();
+  if (!question) return;
+  addChatBubble(question, 'user');
+  input.value = '';
+  saveQuestionToHistory(question);
+  showTypingIndicator();
+  setTimeout(function() {
+    var indicator = document.getElementById('typingIndicator');
+    if (indicator) indicator.remove();
+    addChatBubble(getAIResponse(question), 'bot');
+  }, 1400);
+}
+
+function fillQuestion(text) {
+  document.getElementById('chatInput').value = text;
+  document.getElementById('chatInput').focus();
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+function navigateTo(screenId) {
+  document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
+  document.querySelectorAll('.nav-button').forEach(function(b) { b.classList.remove('nav-active'); });
+  var screen = document.getElementById('screen-' + screenId);
+  if (screen) screen.classList.add('active');
+  var navBtn = document.querySelector('.nav-button[data-screen="' + screenId + '"]');
+  if (navBtn) navBtn.classList.add('nav-active');
+  // Screen-specific init
+  if (screenId === 'history')  renderHistory();
+  if (screenId === 'mistakes') renderMistakes();
+  if (screenId === 'battle')   refreshHomeStats();
+  if (screenId === 'profile')  refreshProfileStats();
+  window.scrollTo(0, 0);
+}
+
+// Attach nav click listeners
+document.querySelectorAll('.nav-button').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var target = btn.getAttribute('data-screen');
+    if (target) navigateTo(target);
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════
+//  INITIALISE
+// ═══════════════════════════════════════════════════════════════
+refreshHomeStats();
+refreshProfileStats();
+</script>
+</body>
+</html>
